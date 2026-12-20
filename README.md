@@ -126,10 +126,11 @@ env = { AIRCALL_API_ID = "your-api-id", AIRCALL_API_TOKEN = "your-api-token" }
 <details><summary>Docker</summary>
 
 ```bash
+docker build -t aircall-actions-mcp https://github.com/asifrana-com/aircall-actions-mcp.git
 docker run -i --rm \
   -e AIRCALL_API_ID \
   -e AIRCALL_API_TOKEN \
-  ghcr.io/asifrana-com/aircall-actions-mcp
+  aircall-actions-mcp
 ```
 </details>
 
