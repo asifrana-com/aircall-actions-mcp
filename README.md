@@ -2,13 +2,11 @@
 
 Unofficial [Model Context Protocol](https://modelcontextprotocol.io) server that lets Claude, ChatGPT, Cursor and other AI assistants call back missed callers, send SMS and WhatsApp messages, and tag and comment on calls in Aircall. These are the actions Aircall's own read-only MCP server leaves out. Read-only by default. Not affiliated with Aircall SAS.
 
+[![npm](https://img.shields.io/npm/v/aircall-actions-mcp)](https://www.npmjs.com/package/aircall-actions-mcp)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![CI](https://github.com/asifrana-com/aircall-actions-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/asifrana-com/aircall-actions-mcp/actions)
-<!-- Enable after the first approved release:
-[![npm](https://img.shields.io/npm/v/aircall-actions-mcp)](https://www.npmjs.com/package/aircall-actions-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.asifrana%2Faircall--actions-black)](https://registry.modelcontextprotocol.io)
-[![Glama](https://glama.ai/mcp/servers/GLAMA_ID/badge)](https://glama.ai/mcp/servers/GLAMA_ID)
--->
+[![Glama](https://glama.ai/mcp/servers/asifrana-com/aircall-actions-mcp/badge)](https://glama.ai/mcp/servers/asifrana-com/aircall-actions-mcp)
 
 Built and maintained by **Asif Ali Rana**. Need it set up for your business, hosted in your own cloud, or extended? → [asifrana.com/mcp/aircall-actions](https://asifrana.com/mcp/aircall-actions/?utm_source=github&utm_medium=readme&utm_campaign=aircall-actions)
 
@@ -40,20 +38,19 @@ Aircall's usage policy (customer terms §6.1(i)) forbids robocalls, auto-diallin
 
 ## Install
 
-> Until the first approved release there is no npm package, `.mcpb` or container image. Build from source (below), then point your app at `dist/index.js`.
+[![Install in Claude Desktop](https://img.shields.io/badge/Claude%20Desktop-.mcpb-D97757)](https://github.com/asifrana-com/aircall-actions-mcp/releases/latest)
+[![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install-007ACC)](https://vscode.dev/redirect/mcp/install?name=aircall-actions&config=%7B%22name%22%3A%22aircall-actions%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22aircall-actions-mcp%22%5D%2C%22env%22%3A%7B%22AIRCALL_API_ID%22%3A%22your-api-id%22%2C%22AIRCALL_API_TOKEN%22%3A%22your-api-token%22%7D%7D)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=aircall-actions&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFpcmNhbGwtYWN0aW9ucy1tY3AiXSwiZW52Ijp7IkFJUkNBTExfQVBJX0lEIjoieW91ci1hcGktaWQiLCJBSVJDQUxMX0FQSV9UT0tFTiI6InlvdXItYXBpLXRva2VuIn19)
 
-```bash
-git clone https://github.com/asifrana-com/aircall-actions-mcp.git
-cd aircall-actions-mcp
-npx -y npm@11 install && npm run build
-```
+You need Node.js 22 or newer (not needed for the Claude Desktop `.mcpb` bundle).
 
 **Claude Code**
 
 ```bash
 claude mcp add aircall-actions \
-  --env AIRCALL_API_ID=your-api-id --env AIRCALL_API_TOKEN=your-api-token \
-  -- node /path/to/aircall-actions-mcp/dist/index.js
+  --env AIRCALL_API_ID=your-api-id \
+  --env AIRCALL_API_TOKEN=your-api-token \
+  -- npx -y aircall-actions-mcp
 ```
 
 **Standard config** (Claude Desktop, Cursor, Windsurf and most other apps)
@@ -62,8 +59,8 @@ claude mcp add aircall-actions \
 {
   "mcpServers": {
     "aircall-actions": {
-      "command": "node",
-      "args": ["/path/to/aircall-actions-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "aircall-actions-mcp"],
       "env": {
         "AIRCALL_API_ID": "your-api-id",
         "AIRCALL_API_TOKEN": "your-api-token",
@@ -74,16 +71,19 @@ claude mcp add aircall-actions \
 }
 ```
 
-After the npm release, replace `"command": "node", "args": [".../dist/index.js"]` with `"command": "npx", "args": ["-y", "aircall-actions-mcp"]`.
+**To turn on actions** (callbacks, SMS, WhatsApp, tags, notes, transfers, contacts), add `"AIRCALL_ENABLE_WRITES": "true"` to `env`. Anything that contacts a customer is still shown as a preview first.
 
 <details><summary>Claude Desktop (.mcpb, no config file needed)</summary>
 
-Run `npm run mcpb` to build `aircall-actions-mcp.mcpb`, then double-click it (or drag it onto Claude Desktop's Settings > Extensions). Claude Desktop asks for the API ID and token and stores them in your system keychain. After the approved release, the `.mcpb` will be attached to each GitHub release.
+1. Download `aircall-actions-mcp.mcpb` from the [latest release](https://github.com/asifrana-com/aircall-actions-mcp/releases/latest).
+2. Double-click it, or drag it into **Claude Desktop → Settings → Extensions**.
+3. Enter your Aircall API ID and token when asked. They're stored in your operating system's keychain.
+4. Optional: set a default number and user, and turn on actions.
 </details>
 
 <details><summary>VS Code</summary>
 
-Add to `.vscode/mcp.json` (VS Code prompts for the secrets and stores them securely):
+Click the **Install in VS Code** badge above, then edit the two values. To set it up by hand, add this to `.vscode/mcp.json` (VS Code prompts for the secrets and stores them securely):
 
 ```json
 {
@@ -93,8 +93,8 @@ Add to `.vscode/mcp.json` (VS Code prompts for the secrets and stores them secur
   ],
   "servers": {
     "aircall-actions": {
-      "command": "node",
-      "args": ["/path/to/aircall-actions-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "aircall-actions-mcp"],
       "env": { "AIRCALL_API_ID": "${input:aircall-api-id}", "AIRCALL_API_TOKEN": "${input:aircall-api-token}" }
     }
   }
@@ -104,30 +104,33 @@ Add to `.vscode/mcp.json` (VS Code prompts for the secrets and stores them secur
 
 <details><summary>Cursor</summary>
 
-Settings > MCP > Add new global MCP server, then paste the standard config above into `~/.cursor/mcp.json`.
+Click the **Install in Cursor** badge above and replace the two placeholder values. You can also paste the standard config into `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project).
 </details>
 
 <details><summary>Codex, Goose, Kiro</summary>
 
-- **Codex** (`~/.codex/config.toml`):
-  ```toml
-  [mcp_servers.aircall-actions]
-  command = "node"
-  args = ["/path/to/aircall-actions-mcp/dist/index.js"]
-  env = { AIRCALL_API_ID = "your-api-id", AIRCALL_API_TOKEN = "your-api-token" }
-  ```
-- **Goose**: `goose configure` > Add Extension > Command-line Extension, command `node /path/to/aircall-actions-mcp/dist/index.js`, then add the two environment variables.
-- **Kiro** (`.kiro/settings/mcp.json`): same JSON as the standard config.
+**Codex** (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.aircall-actions]
+command = "npx"
+args = ["-y", "aircall-actions-mcp"]
+env = { AIRCALL_API_ID = "your-api-id", AIRCALL_API_TOKEN = "your-api-token" }
+```
+
+**Goose:** run `goose configure` → **Add Extension** → **Command-line Extension**. Use the command `npx -y aircall-actions-mcp` and add the two environment variables.
+
+**Kiro:** add the standard config to `.kiro/settings/mcp.json`.
 </details>
 
 <details><summary>Docker</summary>
 
 ```bash
-docker build -t aircall-actions-mcp .
-docker run -i --rm -e AIRCALL_API_ID -e AIRCALL_API_TOKEN aircall-actions-mcp
+docker run -i --rm \
+  -e AIRCALL_API_ID \
+  -e AIRCALL_API_TOKEN \
+  ghcr.io/asifrana-com/aircall-actions-mcp
 ```
-
-After the approved release the image will be published as `ghcr.io/asifrana-com/aircall-actions-mcp`.
 </details>
 
 ## Get your Aircall credentials
