@@ -8,7 +8,7 @@
 #   docker run --rm -p 127.0.0.1:3000:3000 -e MCP_HTTP=1 -e MCP_HTTP_HOST=0.0.0.0 \
 #     -e MCP_HTTP_TOKEN -e AIRCALL_API_ID -e AIRCALL_API_TOKEN aircall-actions-mcp           # HTTP
 
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npx -y npm@11 ci --ignore-scripts --no-audit --no-fund
@@ -17,7 +17,7 @@ COPY scripts/make-executable.mjs scripts/make-executable.mjs
 COPY src src
 RUN npm run build && npx -y npm@11 prune --omit=dev --no-audit --no-fund
 
-FROM node:22-alpine
+FROM node:25-alpine
 LABEL io.modelcontextprotocol.server.name="com.asifrana/aircall-actions" \
       org.opencontainers.image.title="aircall-actions-mcp" \
       org.opencontainers.image.description="Unofficial MCP server for Aircall cloud phones. Read-only by default." \
