@@ -1,0 +1,194 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "aircall-actions-mcp",
+  "display_name": "Aircall Actions",
+  "version": "0.1.0",
+  "description": "Call back missed callers, send SMS and WhatsApp one customer at a time, and tag and note calls in Aircall.",
+  "long_description": "Unofficial MCP server for Aircall. Read-only by default: turn on actions to let Claude call back customers, send SMS and WhatsApp messages (always previewed first, one recipient at a time), tag and add notes to calls, transfer live calls, and close conversations. Not affiliated with Aircall SAS.",
+  "author": {
+    "name": "Asif Ali Rana",
+    "url": "https://asifrana.com"
+  },
+  "homepage": "https://asifrana.com/mcp/aircall-actions/",
+  "documentation": "https://github.com/asifrana-com/aircall-actions-mcp#readme",
+  "support": "https://github.com/asifrana-com/aircall-actions-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asifrana-com/aircall-actions-mcp"
+  },
+  "icon": "icon.png",
+  "license": "Apache-2.0",
+  "keywords": [
+    "aircall",
+    "telephony",
+    "sms",
+    "whatsapp",
+    "call-center",
+    "callbacks"
+  ],
+  "privacy_policies": [
+    "https://asifrana.com/privacy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "AIRCALL_API_ID": "${user_config.api_id}",
+        "AIRCALL_API_TOKEN": "${user_config.api_token}",
+        "AIRCALL_ACCESS_TOKEN": "${user_config.access_token}",
+        "AIRCALL_DEFAULT_NUMBER_ID": "${user_config.default_number_id}",
+        "AIRCALL_DEFAULT_USER_ID": "${user_config.default_user_id}",
+        "AIRCALL_ENABLE_WRITES": "${user_config.enable_writes}",
+        "AIRCALL_WHATSAPP": "${user_config.whatsapp}"
+      }
+    }
+  },
+  "user_config": {
+    "api_id": {
+      "type": "string",
+      "title": "Aircall API ID",
+      "description": "From the Aircall Dashboard: Integrations > API keys.",
+      "required": true,
+      "sensitive": true
+    },
+    "api_token": {
+      "type": "string",
+      "title": "Aircall API token",
+      "description": "The token shown once when the API key is created.",
+      "required": true,
+      "sensitive": true
+    },
+    "access_token": {
+      "type": "string",
+      "title": "OAuth access token (optional)",
+      "description": "Only if your organisation uses OAuth instead of an API key.",
+      "required": false,
+      "sensitive": true
+    },
+    "default_number_id": {
+      "type": "string",
+      "title": "Default number ID",
+      "description": "Aircall number used when a request doesn't name one.",
+      "required": false
+    },
+    "default_user_id": {
+      "type": "string",
+      "title": "Default agent ID",
+      "description": "Aircall user who makes calls when a request doesn't name one.",
+      "required": false
+    },
+    "enable_writes": {
+      "type": "boolean",
+      "title": "Enable actions",
+      "description": "Allow calls, SMS, WhatsApp, tags, notes and transfers. Customer contact is always previewed first.",
+      "required": false,
+      "default": false
+    },
+    "whatsapp": {
+      "type": "boolean",
+      "title": "WhatsApp tools",
+      "description": "Show WhatsApp tools (needs Aircall's paid WhatsApp add-on).",
+      "required": false,
+      "default": true
+    }
+  },
+  "tools": [
+    {
+      "name": "aircall_numbers_list",
+      "description": "Lists the phone numbers (lines) in the Aircall account: their IDs, names, formatted digits, country and time zone."
+    },
+    {
+      "name": "aircall_users_list",
+      "description": "Lists the users (agents) in the Aircall account with their live availability, such as available, in_call, after_call_work or offline."
+    },
+    {
+      "name": "aircall_teams_list",
+      "description": "Lists the teams in the Aircall account and the users in each one."
+    },
+    {
+      "name": "aircall_calls_find",
+      "description": "Finds calls in Aircall, newest first, so you can see who called, whether the call was missed, and what happened next."
+    },
+    {
+      "name": "aircall_tags_list",
+      "description": "Lists the call tags defined in the Aircall account, with their IDs, names, colours and descriptions."
+    },
+    {
+      "name": "aircall_contacts_search",
+      "description": "Looks up shared contacts in the Aircall address book by phone number or email, or fetches one by contact_id."
+    },
+    {
+      "name": "aircall_whatsapp_templates_list",
+      "description": "Shows whether an Aircall number can send WhatsApp right now (registration status, Meta messaging tier, quality rating, business verification) and lists its approved message templates."
+    },
+    {
+      "name": "aircall_call_start_preview",
+      "description": "Checks and previews a phone call from an Aircall user to one customer, for example to call back a missed caller."
+    },
+    {
+      "name": "aircall_call_start_commit",
+      "description": "Starts the call that aircall_call_start_preview prepared, after the user has seen and approved the preview."
+    },
+    {
+      "name": "aircall_sms_send_preview",
+      "description": "Checks and previews an SMS from an Aircall number to one customer."
+    },
+    {
+      "name": "aircall_sms_send_commit",
+      "description": "Sends the SMS that aircall_sms_send_preview prepared, after the user has seen and approved the exact text and recipient."
+    },
+    {
+      "name": "aircall_whatsapp_send_preview",
+      "description": "Checks and previews a WhatsApp message from an Aircall number to one customer."
+    },
+    {
+      "name": "aircall_whatsapp_send_commit",
+      "description": "Sends the WhatsApp message that aircall_whatsapp_send_preview prepared, after the user has approved it."
+    },
+    {
+      "name": "aircall_call_tag",
+      "description": "Adds one or more existing tags to a call, so the team can see at a glance that, for example, a missed caller was called back."
+    },
+    {
+      "name": "aircall_call_comment",
+      "description": "Adds a note (Aircall calls it a comment) to a call, visible to the team in the call details."
+    },
+    {
+      "name": "aircall_call_transfer",
+      "description": "Transfers a call that is still in progress to another user, to a team, or to an external phone number."
+    },
+    {
+      "name": "aircall_insight_card_send",
+      "description": "Shows an insight card to the agent on a call that is in progress: a title plus short lines of context, such as the caller's last order or open ticket."
+    },
+    {
+      "name": "aircall_contact_create",
+      "description": "Creates a shared contact in the Aircall address book with one phone number and, optionally, a name, company, email and free-text information."
+    },
+    {
+      "name": "aircall_contact_update",
+      "description": "Updates a shared Aircall contact: replaces its first name, last name, company or information, and can add one more phone number or email."
+    },
+    {
+      "name": "aircall_conversation_status_set",
+      "description": "Marks the work on a call or message thread as done by closing its Aircall conversation, or reopens it."
+    }
+  ],
+  "tools_generated": false
+}

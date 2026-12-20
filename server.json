@@ -1,0 +1,93 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.asifrana/aircall-actions",
+  "title": "Aircall Actions",
+  "description": "Aircall callbacks, one-to-one SMS and WhatsApp, call tags and notes. Read-only by default.",
+  "version": "0.1.0",
+  "websiteUrl": "https://asifrana.com/mcp/aircall-actions/",
+  "repository": {
+    "url": "https://github.com/asifrana-com/aircall-actions-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "aircall-actions-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AIRCALL_API_ID",
+          "description": "Aircall API ID (Dashboard > Integrations > API keys).",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AIRCALL_API_TOKEN",
+          "description": "Aircall API token for that key.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AIRCALL_ACCESS_TOKEN",
+          "description": "Optional OAuth access token, used instead of the API key when set.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "AIRCALL_DEFAULT_NUMBER_ID",
+          "description": "Aircall number used when a request doesn't name one.",
+          "isRequired": false,
+          "format": "number"
+        },
+        {
+          "name": "AIRCALL_DEFAULT_USER_ID",
+          "description": "Aircall user (agent) used for calls when a request doesn't name one.",
+          "isRequired": false,
+          "format": "number"
+        },
+        {
+          "name": "AIRCALL_ENABLE_WRITES",
+          "description": "Set to true to add the action tools (calls, SMS, WhatsApp, tags, notes). Off by default.",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "READ_ONLY",
+          "description": "Set to true to always remove action tools.",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "AIRCALL_WHATSAPP",
+          "description": "Set to false to hide the WhatsApp tools.",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "AIRCALL_OUTREACH_LIMIT",
+          "description": "Calls and messages allowed per rolling 10 minutes (1-30).",
+          "isRequired": false,
+          "format": "number",
+          "default": "10"
+        },
+        {
+          "name": "MCP_CONFIRM_SECRET",
+          "description": "Optional shared secret for preview confirmation tokens across several instances.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

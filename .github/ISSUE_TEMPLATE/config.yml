@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/asifrana-com/aircall-actions-mcp/security/advisories/new
+    about: Report vulnerabilities privately, please.
+  - name: Aircall account, plan or billing
+    url: https://support.aircall.io/
+    about: Questions about your Aircall account, numbers, SMS or WhatsApp add-ons go to Aircall Support.

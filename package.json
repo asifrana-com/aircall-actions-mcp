@@ -1,0 +1,87 @@
+{
+  "name": "aircall-actions-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial MCP server for Aircall cloud phones: callbacks, SMS and WhatsApp, call tags and notes. Read-only by default.",
+  "mcpName": "com.asifrana/aircall-actions",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Asif Ali Rana (https://asifrana.com)",
+  "homepage": "https://asifrana.com/mcp/aircall-actions/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asifrana-com/aircall-actions-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asifrana-com/aircall-actions-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "aircall",
+    "cloud-phone",
+    "claude",
+    "cursor",
+    "ai-agents",
+    "telephony",
+    "sms",
+    "whatsapp",
+    "call-center"
+  ],
+  "bin": {
+    "aircall-actions-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist/",
+    "!dist/**/*.map",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/make-executable.mjs",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test && npm run surface:check && npm run readme:check && npm run token-cost",
+    "inspect": "npm run build && node scripts/inspect.mjs",
+    "surface": "npm run build && node scripts/tool-surface.mjs --write",
+    "surface:check": "node scripts/tool-surface.mjs --check",
+    "readme:tools": "node scripts/readme-tools.mjs --write",
+    "readme:check": "node scripts/readme-tools.mjs --check",
+    "token-cost": "node scripts/token-cost.mjs",
+    "smoke": "npm run build && tsx scripts/smoke.ts",
+    "mock": "tsx mock/serve.ts",
+    "evals": "npm run build && tsx evals/run.ts",
+    "mcpb": "npm run build && node scripts/pack-mcpb.mjs",
+    "social-preview": "node scripts/social-preview.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "@anthropic-ai/sdk": "1.22.0",
+    "@eslint/js": "10.0.1",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "playwright-core": "1.66.1",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

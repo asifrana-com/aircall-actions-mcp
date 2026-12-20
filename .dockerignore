@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.git
+.github
+*.mcpb
+.env
+.env.*
+evals/results
+docs/*.png
+docs/*.gif

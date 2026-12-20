@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a new tool or a change to an existing one.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests for bulk messaging, campaign sending or automated dialling can't be accepted: Aircall's usage policy forbids them, and this server contacts one person at a time by design.
+  - type: textarea
+    id: job
+    attributes:
+      label: What do you want to get done?
+      description: Describe the task in your own words, for example "tag every missed call from yesterday as Callback needed".
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Aircall API endpoint (if you know it)
+      placeholder: POST /v1/calls/:id/tags
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?

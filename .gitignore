@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+coverage/
+*.mcpb
+*.log
+.env
+.env.*
+!.env.example
+evals/results/
+.DS_Store
+PROGRESS.md

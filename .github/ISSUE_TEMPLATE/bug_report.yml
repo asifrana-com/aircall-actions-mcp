@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in aircall-actions-mcp doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Remove credentials, phone numbers, contact names and call data before posting.** Use invented values such as "Sam Example".
+        Security problems go through [SECURITY.md](https://github.com/asifrana-com/aircall-actions-mcp/blob/main/SECURITY.md), not here.
+  - type: input
+    id: version
+    attributes:
+      label: Server version
+      description: Output of `aircall-actions-mcp --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP app and version
+      placeholder: Claude Desktop 1.x, Cursor 2.x, ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How do you run it?
+      options:
+        - npx (stdio)
+        - .mcpb bundle (Claude Desktop)
+        - Docker
+        - HTTP mode (self-hosted)
+        - From source
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication
+      options:
+        - API ID and token (Basic)
+        - OAuth access token
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool involved
+      placeholder: aircall_sms_send_preview
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text or log lines
+      description: The tool's error message, or stderr lines with `LOG_LEVEL=debug`. Redact anything personal.
+      render: text
