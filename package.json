@@ -64,7 +64,8 @@
     "mock": "tsx mock/serve.ts",
     "evals": "npm run build && tsx evals/run.ts",
     "mcpb": "npm run build && node scripts/pack-mcpb.mjs",
-    "social-preview": "node scripts/social-preview.mjs"
+    "social-preview": "node scripts/social-preview.mjs",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/node": "2.1.3",
