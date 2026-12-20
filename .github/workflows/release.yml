@@ -1,14 +1,12 @@
 # Release: release-please, npm (trusted publishing with provenance), GHCR image with SBOM,
 # the .mcpb bundle on the GitHub release, and the MCP Registry listing.
 #
-# Before the first release:
-#   1. Allow GitHub Actions to create pull requests (Settings > Actions > General).
-#   2. On npmjs.com, add this repo and workflow as the package's trusted publisher, then set
-#      "disallow tokens".
-#   3. Add the MCP_REGISTRY_PRIVATE_KEY secret (the Ed25519 key behind
-#      https://asifrana.com/.well-known/mcp-registry-auth) and, for a signed bundle,
-#      MCPB_SIGNING_CERT and MCPB_SIGNING_KEY.
-#   4. After the first release, remove "release-as" from release-please-config.json.
+# One-time setup:
+#   - GitHub Actions may create pull requests (org and repo Settings > Actions > General).
+#   - npm trusted publisher: this repo and workflow, environment "release", on npmjs.com.
+#   - Secret MCP_REGISTRY_PRIVATE_KEY: the Ed25519 key behind
+#     https://asifrana.com/.well-known/mcp-registry-auth. Optional: MCPB_SIGNING_CERT and
+#     MCPB_SIGNING_KEY for a signed bundle.
 
 name: Release
 
@@ -155,14 +153,27 @@ jobs:
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
           persist-credentials: false
-      - name: Install mcp-publisher
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Download and verify mcp-publisher
         env:
           MCP_PUBLISHER_VERSION: v1.8.41
-        run: curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
       - run: ./mcp-publisher validate server.json
       - name: Log in (HTTP domain verification for asifrana.com) and publish
         env:
           MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: |
-          ./mcp-publisher login http --domain=asifrana.com
+          ./mcp-publisher login http --domain asifrana.com --private-key "$MCP_PRIVATE_KEY"
           ./mcp-publisher publish server.json
