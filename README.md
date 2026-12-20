@@ -10,8 +10,7 @@ Unofficial [Model Context Protocol](https://modelcontextprotocol.io) server that
 
 Built and maintained by **Asif Ali Rana**. Need it set up for your business, hosted in your own cloud, or extended? → [asifrana.com/mcp/aircall-actions](https://asifrana.com/mcp/aircall-actions/?utm_source=github&utm_medium=readme&utm_campaign=aircall-actions)
 
-<!-- TODO: record docs/demo.gif with the mock (npm run mock) and invented data: a missed-call callback with preview, then an SMS follow-up. -->
-![Aircall Actions MCP Server demo: Claude finds this morning's missed calls, previews a callback and an SMS, and tags the call](docs/demo.gif)
+![Aircall MCP Server demo: the assistant previews a callback and, after you confirm, puts the number in the agent's Aircall app](docs/demo.gif)
 
 ## What you can ask
 
