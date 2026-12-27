@@ -74,7 +74,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "2.1.2",
-    "@anthropic-ai/sdk": "1.22.0",
+    "@anthropic-ai/sdk": "1.25.0",
     "@eslint/js": "10.0.1",
     "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "22.20.8",
@@ -82,7 +82,7 @@
     "playwright-core": "1.66.1",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   },
   "overrides": {
